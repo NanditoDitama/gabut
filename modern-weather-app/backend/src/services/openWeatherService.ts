@@ -14,8 +14,11 @@ export const getCurrentWeather = async (city: string): Promise<WeatherData> => {
             },
         });
         return response.data;
-    } catch (error) {
-        throw new Error('Error fetching current weather data');
+    } catch (error: any) {
+        if (axios.isAxiosError(error)) {
+            throw error;
+        }
+        throw new Error('An unknown error occurred');
     }
 };
 
@@ -29,7 +32,10 @@ export const getWeatherForecast = async (city: string): Promise<WeatherData[]> =
             },
         });
         return response.data.list;
-    } catch (error) {
-        throw new Error('Error fetching weather forecast data');
+    } catch (error: any) {
+        if (axios.isAxiosError(error)) {
+            throw error;
+        }
+        throw new Error('An unknown error occurred');
     }
 };
